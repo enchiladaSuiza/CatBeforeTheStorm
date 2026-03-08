@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dclbxohhg5xr7"]
+
+[ext_resource type="Texture2D" uid="uid://banoybqhbdwq6" path="res://assets/IMG-20211225-WA0013.jpeg" id="1_1eltn"]
+[ext_resource type="PackedScene" uid="uid://1507tembbbli" path="res://scenes/player.tscn" id="2_1mrex"]
+[ext_resource type="PackedScene" uid="uid://dnji62hbgw21t" path="res://scenes/cat_spawner.tscn" id="3_dyj5w"]
+
+[node name="DemoLevel" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1eltn")
+
+[node name="Player" parent="." instance=ExtResource("2_1mrex")]
+position = Vector2(725, 420)
+
+[node name="CatSpawner" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_dyj5w")]
+player = NodePath("../Player")

@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://cpqabr5u2rews"]
+
+[ext_resource type="Script" path="res://scripts/map.gd" id="1_ktwou"]
+[ext_resource type="Texture2D" uid="uid://dp7k0qf1v4o7v" path="res://assets/grass.png" id="2_02ibo"]
+[ext_resource type="PackedScene" uid="uid://1507tembbbli" path="res://scenes/player.tscn" id="3_7u7kk"]
+[ext_resource type="Texture2D" uid="uid://d3wmbgdjsii5g" path="res://assets/wall.png" id="3_y2oqa"]
+[ext_resource type="PackedScene" uid="uid://dnji62hbgw21t" path="res://scenes/cat_spawner.tscn" id="4_hvd74"]
+[ext_resource type="PackedScene" uid="uid://ddg78y75xf44h" path="res://scenes/collectible_spawner.tscn" id="5_mvope"]
+[ext_resource type="PackedScene" uid="uid://cqeb6p1bfuoc7" path="res://scenes/ui.tscn" id="7_jgb7l"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ojklm"]
+texture = ExtResource("2_02ibo")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+4:3/0 = 0
+4:2/0 = 0
+4:1/0 = 0
+4:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8poy3"]
+texture = ExtResource("3_y2oqa")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_ilrh2"]
+tile_size = Vector2i(24, 24)
+physics_layer_0/collision_layer = 4
+sources/0 = SubResource("TileSetAtlasSource_ojklm")
+sources/1 = SubResource("TileSetAtlasSource_8poy3")
+
+[node name="Map" type="Node2D" groups=["Persist"]]
+script = ExtResource("1_ktwou")
+
+[node name="Layer0" type="TileMapLayer" parent="."]
+use_parent_material = true
+tile_set = SubResource("TileSet_ilrh2")
+
+[node name="Player" parent="." instance=ExtResource("3_7u7kk")]
+
+[node name="CatSpawner" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_hvd74")]
+player = NodePath("../Player")
+
+[node name="CollectibleSpawner" parent="." node_paths=PackedStringArray("player") instance=ExtResource("5_mvope")]
+player = NodePath("../Player")
+
+[node name="UI" parent="." instance=ExtResource("7_jgb7l")]
+
+[node name="SurvivalTimer" type="Timer" parent="."]
+
+[connection signal="catmeter_full" from="Player" to="." method="_on_player_catmeter_full"]
+[connection signal="timeout" from="SurvivalTimer" to="." method="_on_survival_timer_timeout"]

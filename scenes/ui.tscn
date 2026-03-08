@@ -1,0 +1,288 @@
+[gd_scene load_steps=23 format=3 uid="uid://cqeb6p1bfuoc7"]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="1_hjabh"]
+[ext_resource type="Texture2D" uid="uid://dkj5g8sr24klv" path="res://assets/catcoin.png" id="2_kxj7x"]
+[ext_resource type="FontFile" uid="uid://b08iu2clmbur6" path="res://assets/Sniglet-Regular.ttf" id="2_vmgfb"]
+[ext_resource type="FontFile" uid="uid://d0mtbfuys6hro" path="res://assets/Sniglet-ExtraBold.ttf" id="4_440ha"]
+[ext_resource type="Texture2D" uid="uid://b0l7wks0ycfbg" path="res://assets/yarnball_dark.png" id="5_82e34"]
+[ext_resource type="Texture2D" uid="uid://bsq1ydxhhh7pw" path="res://assets/yarnball_light.png" id="6_3kc4b"]
+[ext_resource type="Texture2D" uid="uid://kfsjwbe0mkvm" path="res://assets/catfood_dark.png" id="7_1jm3t"]
+[ext_resource type="Texture2D" uid="uid://c4bovhsl0uo6g" path="res://assets/catfood_light.png" id="8_bqqkw"]
+[ext_resource type="AudioStream" uid="uid://cnyha54k3lrdv" path="res://assets/audio/select.wav" id="9_cnw6e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqsry"]
+bg_color = Color(0.478431, 0.203922, 0.639216, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_36dnr"]
+bg_color = Color(0.895811, 0.566227, 0.529444, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="Curve2D" id="Curve2D_y7lf1"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -48)
+}
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bql8q"]
+atlas = ExtResource("2_kxj7x")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhie5"]
+atlas = ExtResource("2_kxj7x")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_26spk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bql8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhie5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve2D" id="Curve2D_mktk0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 72, 384, 0, 0, 0, 0, 72, 336)
+}
+point_count = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k6w3"]
+bg_color = Color(0.920753, 0.64578, 0.614064, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2dti"]
+bg_color = Color(0.67231, 0.309736, 0.281174, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olcqd"]
+bg_color = Color(0.894118, 0.564706, 0.529412, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypey8"]
+bg_color = Color(0.920753, 0.64578, 0.614064, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c8q0h"]
+bg_color = Color(0.67231, 0.309736, 0.281174, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88qt0"]
+bg_color = Color(0.894118, 0.564706, 0.529412, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="UI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hjabh")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -304.0
+offset_top = 11.0
+offset_right = 240.0
+offset_bottom = 29.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/background = SubResource("StyleBoxFlat_yqsry")
+theme_override_styles/fill = SubResource("StyleBoxFlat_36dnr")
+
+[node name="PathCoinSprite" type="Path2D" parent="."]
+position = Vector2(24, 384)
+curve = SubResource("Curve2D_y7lf1")
+
+[node name="PathFollowCoinSprite" type="PathFollow2D" parent="PathCoinSprite"]
+rotation = -1.5708
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathCoinSprite/PathFollowCoinSprite"]
+rotation = 1.5708
+sprite_frames = SubResource("SpriteFrames_26spk")
+frame_progress = 0.230537
+
+[node name="PathCoinLabel" type="Path2D" parent="."]
+curve = SubResource("Curve2D_mktk0")
+
+[node name="PathFollowCoinLabel" type="PathFollow2D" parent="PathCoinLabel"]
+position = Vector2(72, 384)
+rotation = -1.5708
+
+[node name="Catcoins" type="Label" parent="PathCoinLabel/PathFollowCoinLabel"]
+offset_left = 8.0
+offset_top = -32.0
+offset_right = 74.0
+offset_bottom = -15.0
+rotation = 1.5708
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_font_sizes/font_size = 12
+text = "Ah"
+
+[node name="PauseLabel" type="Label" parent="."]
+visible = false
+offset_left = 552.0
+offset_top = 328.0
+offset_right = 618.0
+offset_bottom = 345.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_font_sizes/font_size = 12
+text = "Paused"
+horizontal_alignment = 2
+
+[node name="AppearTimer" type="Timer" parent="."]
+wait_time = 3.0
+
+[node name="YarnBallReload" type="TextureProgressBar" parent="."]
+offset_left = 18.0
+offset_top = 41.0
+offset_right = 33.0
+offset_bottom = 64.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+texture_under = ExtResource("5_82e34")
+texture_progress = ExtResource("6_3kc4b")
+
+[node name="CatFoodReload" type="TextureProgressBar" parent="."]
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 36.0
+offset_bottom = 96.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+texture_under = ExtResource("7_1jm3t")
+texture_progress = ExtResource("8_bqqkw")
+
+[node name="TimerLabel" type="Label" parent="."]
+offset_left = 585.0
+offset_top = 11.0
+offset_right = 617.0
+offset_bottom = 31.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_font_sizes/font_size = 15
+text = "0:00"
+
+[node name="GameOverLabel" type="Label" parent="."]
+visible = false
+offset_left = 224.0
+offset_top = 160.0
+offset_right = 418.0
+offset_bottom = 198.0
+size_flags_horizontal = 4
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_440ha")
+theme_override_font_sizes/font_size = 30
+text = "Game Over!"
+
+[node name="RetryButton" type="Button" parent="."]
+visible = false
+offset_left = 272.0
+offset_top = 208.0
+offset_right = 360.0
+offset_bottom = 237.0
+focus_neighbor_bottom = NodePath("../TitleScreenButton")
+focus_next = NodePath("../TitleScreenButton")
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5k6w3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g2dti")
+theme_override_styles/normal = SubResource("StyleBoxFlat_olcqd")
+
+[node name="Label" type="Label" parent="RetryButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_vmgfb")
+text = "Retry"
+
+[node name="TitleScreenButton" type="Button" parent="."]
+visible = false
+offset_left = 272.0
+offset_top = 248.0
+offset_right = 360.0
+offset_bottom = 279.0
+focus_neighbor_top = NodePath("../RetryButton")
+focus_previous = NodePath("../RetryButton")
+theme_override_fonts/font = ExtResource("2_vmgfb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ypey8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c8q0h")
+theme_override_styles/normal = SubResource("StyleBoxFlat_88qt0")
+
+[node name="Label" type="Label" parent="TitleScreenButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -11.5
+offset_right = 36.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_vmgfb")
+text = "Go to Title"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_cnw6e")
+bus = &"SFX"
+
+[connection signal="timeout" from="AppearTimer" to="." method="_on_appear_timer_timeout"]
+[connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="TitleScreenButton" to="." method="_on_title_screen_button_pressed"]

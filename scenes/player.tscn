@@ -1,0 +1,184 @@
+[gd_scene load_steps=21 format=3 uid="uid://1507tembbbli"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_l1yb7"]
+[ext_resource type="Texture2D" uid="uid://c8ky7ti0pri4l" path="res://assets/player32.png" id="2_c77uc"]
+[ext_resource type="Script" path="res://scripts/detection_area.gd" id="3_2c65h"]
+[ext_resource type="AudioStream" uid="uid://nyg5mp6usjwd" path="res://assets/audio/game_over.wav" id="4_vbb7g"]
+[ext_resource type="AudioStream" uid="uid://dehu1cjhuwy22" path="res://assets/audio/coin_pickup.wav" id="5_fbns8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v85hm"]
+radius = 12.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kduwk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02fye"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xgg7"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t77kp"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qjl7"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7i06"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km8yl"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g13tr"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe2sv"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mgl3"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jehqs"]
+atlas = ExtResource("2_c77uc")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_76a23"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02fye")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xgg7")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t77kp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qjl7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7i06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km8yl")
+}],
+"loop": true,
+"name": &"running",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g13tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe2sv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mgl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jehqs")
+}],
+"loop": true,
+"name": &"running_up",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bq4i0"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_83vir"]
+radius = 17.0294
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 4
+script = ExtResource("1_l1yb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_v85hm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = SubResource("CanvasTexture_kduwk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_76a23")
+animation = &"idle"
+frame_progress = 0.731198
+
+[node name="DetectionArea" type="Area2D" parent="." groups=["PlayerDetection"]]
+collision_mask = 4
+script = ExtResource("3_2c65h")
+
+[node name="DetectionRadius" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_bq4i0")
+debug_color = Color(0.842147, 0.250937, 0.718683, 0.42)
+
+[node name="RadiusTimer" type="Timer" parent="."]
+
+[node name="CatmeterTimer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="TouchingArea" type="Area2D" parent="."]
+collision_mask = 8
+
+[node name="TouchingRadius" type="CollisionShape2D" parent="TouchingArea"]
+shape = SubResource("CircleShape2D_83vir")
+debug_color = Color(0.453401, 0.590222, 0.224212, 0.42)
+
+[node name="YarnBallCooldown" type="Timer" parent="."]
+wait_time = 7.0
+one_shot = true
+
+[node name="CatFoodCooldown" type="Timer" parent="."]
+wait_time = 15.0
+one_shot = true
+
+[node name="AFKTimer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="GameOverPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_vbb7g")
+bus = &"SFX"
+
+[node name="CoinCollectPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_fbns8")
+bus = &"SFX"
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+
+[connection signal="timeout" from="RadiusTimer" to="." method="_on_radius_timer_timeout"]
+[connection signal="timeout" from="CatmeterTimer" to="." method="_on_catmeter_timer_timeout"]
+[connection signal="area_entered" from="TouchingArea" to="." method="_on_touching_area_area_entered"]
+[connection signal="area_exited" from="TouchingArea" to="." method="_on_touching_area_area_exited"]
+[connection signal="timeout" from="YarnBallCooldown" to="." method="_on_yarn_ball_cooldown_timeout"]
+[connection signal="timeout" from="CatFoodCooldown" to="." method="_on_cat_food_cooldown_timeout"]
+[connection signal="timeout" from="AFKTimer" to="." method="_on_afk_timer_timeout"]

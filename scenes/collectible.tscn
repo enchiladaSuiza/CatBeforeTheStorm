@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://d2qgeh2o44pmg"]
+
+[ext_resource type="Script" path="res://scripts/collectible.gd" id="1_7rp7h"]
+[ext_resource type="Texture2D" uid="uid://dkj5g8sr24klv" path="res://assets/catcoin.png" id="2_l2e51"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ku73e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4mcyr"]
+radius = 13.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tybc"]
+atlas = ExtResource("2_l2e51")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m43qw"]
+atlas = ExtResource("2_l2e51")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ye4bw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tybc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m43qw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Collectible" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_7rp7h")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 0.309804, 1)
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = SubResource("CanvasTexture_ku73e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4mcyr")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ye4bw")
+frame_progress = 0.239008
+
+[node name="BlinkTimer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]
+[connection signal="timeout" from="BlinkTimer" to="." method="_on_blink_timer_timeout"]

@@ -1,0 +1,584 @@
+[gd_scene load_steps=23 format=3 uid="uid://bwj14a32imvbq"]
+
+[ext_resource type="FontFile" uid="uid://d0mtbfuys6hro" path="res://assets/Sniglet-ExtraBold.ttf" id="1_5f27e"]
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_wmmrx"]
+[ext_resource type="FontFile" uid="uid://b08iu2clmbur6" path="res://assets/Sniglet-Regular.ttf" id="2_g7l2r"]
+[ext_resource type="Texture2D" uid="uid://bplcpu0rd31be" path="res://assets/title.png" id="2_ix5lj"]
+[ext_resource type="AudioStream" uid="uid://cnyha54k3lrdv" path="res://assets/audio/select.wav" id="5_6p63i"]
+[ext_resource type="Texture2D" uid="uid://dkj5g8sr24klv" path="res://assets/catcoin.png" id="5_qwiwa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0hy8"]
+bg_color = Color(0.920753, 0.64578, 0.614064, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hl38o"]
+bg_color = Color(0.67231, 0.309736, 0.281174, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrlyg"]
+bg_color = Color(0.894118, 0.564706, 0.529412, 0.784314)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjnu5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88yhn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dugng"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta24l"]
+atlas = ExtResource("5_qwiwa")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcu22"]
+atlas = ExtResource("5_qwiwa")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5fi1k"]
+atlas = ExtResource("5_qwiwa")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gupfc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta24l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcu22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5fi1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcu22")
+}],
+"loop": false,
+"name": &"rotate",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55mmg"]
+bg_color = Color(0, 0, 0, 0.784314)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_wj18x"]
+line_spacing = 1.0
+font = ExtResource("2_g7l2r")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_0xhr1"]
+line_spacing = 5.0
+font = ExtResource("1_5f27e")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fe2er"]
+line_spacing = 12.0
+font = ExtResource("2_g7l2r")
+font_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_td1fy"]
+bg_color = Color(0, 0, 0, 0.784314)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Curve2D" id="Curve2D_exe6p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 464, 368, 0, 0, 0, 0, 464, 336)
+}
+point_count = 2
+
+[node name="TitleScreen" type="CanvasLayer"]
+script = ExtResource("1_wmmrx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_ix5lj")
+
+[node name="TitleLabel" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 387.0
+offset_bottom = 54.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_5f27e")
+theme_override_font_sizes/font_size = 30
+text = "Cat Before the Storm"
+
+[node name="NewGameButton" type="Button" parent="."]
+offset_left = 16.0
+offset_top = 280.0
+offset_right = 144.0
+offset_bottom = 320.0
+focus_neighbor_top = NodePath("../HowToPlayButton")
+focus_neighbor_bottom = NodePath("../CreditsButton")
+focus_next = NodePath("../CreditsButton")
+focus_previous = NodePath("../HowToPlayButton")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0hy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hl38o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jrlyg")
+
+[node name="Label" type="Label" parent="NewGameButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "New Game"
+
+[node name="HowToPlayButton" type="Button" parent="."]
+offset_left = 16.0
+offset_top = 240.0
+offset_right = 144.0
+offset_bottom = 272.0
+focus_neighbor_top = NodePath("../CatcoinsButton")
+focus_neighbor_bottom = NodePath("../NewGameButton")
+focus_next = NodePath(".")
+focus_previous = NodePath("../CatcoinsButton")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0hy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hl38o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jrlyg")
+
+[node name="Label" type="Label" parent="HowToPlayButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "How to Play"
+
+[node name="CreditsButton" type="Button" parent="."]
+offset_left = 16.0
+offset_top = 328.0
+offset_right = 144.0
+offset_bottom = 352.0
+focus_neighbor_top = NodePath("../NewGameButton")
+focus_previous = NodePath("../NewGameButton")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0hy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hl38o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jrlyg")
+
+[node name="Label" type="Label" parent="CreditsButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="CatcoinsButton" type="Button" parent="."]
+offset_left = 22.0
+offset_top = 168.0
+offset_right = 108.0
+offset_bottom = 190.0
+focus_neighbor_bottom = NodePath("../HowToPlayButton")
+focus_next = NodePath("../HowToPlayButton")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_xjnu5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_88yhn")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dugng")
+
+[node name="CatcoinsLabel" type="Label" parent="CatcoinsButton"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -12.0
+offset_right = 106.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "Catcoins       : 0"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CatcoinsButton"]
+position = Vector2(76, 11)
+sprite_frames = SubResource("SpriteFrames_gupfc")
+animation = &"rotate"
+frame = 2
+frame_progress = 1.0
+
+[node name="HighscoreLabel" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 144.0
+offset_right = 130.0
+offset_bottom = 167.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "Best Time: -:--"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_6p63i")
+bus = &"SFX"
+
+[node name="HowToPlayCanvas" type="Panel" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -154.0
+offset_right = 270.0
+offset_bottom = 154.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_55mmg")
+
+[node name="Description" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 4.0
+offset_right = 340.0
+offset_bottom = 300.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_font_sizes/font_size = 12
+text = "Stay away from the cats!
+
+The bar at the top of your screen is your Catmeter, a gauge that fills overtime and indicates your appeal to cats.
+The fuller it gets the more cats will spawn and the farther their range of detection will be. When your Catmeter reaches 100, it's game over! It will start filling faster as you attract more cats, so avoid them at all costs! You can divert their attention by throwing them yarn balls or placing cat food on the ground for them to eat, but these items have a cooldown so use them wisely. There are also Catcoins scattered around that may or may not be useful.
+
+TLDR; Avoid the kitties and survive for as long as you can!"
+label_settings = SubResource("LabelSettings_wj18x")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ArrowKeys" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = -124.0
+offset_right = -118.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Arrow Keys"
+label_settings = SubResource("LabelSettings_0xhr1")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Z" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -166.0
+offset_top = -76.0
+offset_right = -118.0
+offset_bottom = -52.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Z"
+label_settings = SubResource("LabelSettings_0xhr1")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="X" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -214.0
+offset_top = -28.0
+offset_right = -166.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "X"
+label_settings = SubResource("LabelSettings_0xhr1")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Escape" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = 20.0
+offset_right = -78.0
+offset_bottom = 44.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Escape"
+label_settings = SubResource("LabelSettings_0xhr1")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="F11" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -222.0
+offset_top = 68.0
+offset_right = -174.0
+offset_bottom = 92.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "F11"
+label_settings = SubResource("LabelSettings_0xhr1")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Move" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 30.0
+offset_right = 521.0
+offset_bottom = 54.0
+text = "Move"
+label_settings = SubResource("LabelSettings_fe2er")
+vertical_alignment = 1
+
+[node name="ThrowYarnBall" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 78.0
+offset_right = 521.0
+offset_bottom = 102.0
+text = "Throw Yarn Ball"
+label_settings = SubResource("LabelSettings_fe2er")
+vertical_alignment = 1
+
+[node name="PlaceFood" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -28.0
+offset_right = -67.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Place Cat Food"
+label_settings = SubResource("LabelSettings_fe2er")
+vertical_alignment = 1
+
+[node name="Pause" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 174.0
+offset_right = 518.0
+offset_bottom = 198.0
+text = "Pause"
+label_settings = SubResource("LabelSettings_fe2er")
+vertical_alignment = 1
+
+[node name="Pause2" type="Label" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 222.0
+offset_right = 470.0
+offset_bottom = 246.0
+text = "Toggle Fullscreen"
+label_settings = SubResource("LabelSettings_fe2er")
+vertical_alignment = 1
+
+[node name="GotItButton" type="Button" parent="HowToPlayCanvas"]
+layout_mode = 0
+offset_left = 446.0
+offset_top = 278.0
+offset_right = 526.0
+offset_bottom = 296.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0hy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hl38o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jrlyg")
+
+[node name="Label" type="Label" parent="HowToPlayCanvas/GotItButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -9.0
+offset_right = 32.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_font_sizes/font_size = 12
+text = "Got it!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsPanel" type="Panel" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.5
+offset_top = -78.0
+offset_right = 144.5
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_td1fy")
+
+[node name="GotItButton2" type="Button" parent="CreditsPanel"]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 130.0
+offset_right = 281.0
+offset_bottom = 148.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w0hy8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hl38o")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jrlyg")
+
+[node name="Label" type="Label" parent="CreditsPanel/GotItButton2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -9.0
+offset_right = 32.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+theme_override_font_sizes/font_size = 12
+text = "Nice"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CreditsPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -59.0
+offset_right = 108.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Cat Before the Storm by enchiladaSuiza
+Entry for the Brackeys Game Jam 2024.2
+
+Software used:
+Godot
+GIMP
+Bfxr"
+label_settings = SubResource("LabelSettings_wj18x")
+horizontal_alignment = 1
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_exe6p")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D"]
+position = Vector2(464, 368)
+rotation = -1.5708
+
+[node name="PurchaseLabel" type="Label" parent="Path2D/PathFollow2D"]
+offset_left = 8.0
+offset_top = -200.0
+offset_right = 376.0
+offset_bottom = -177.0
+rotation = 1.5708
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_g7l2r")
+text = "These are useless now."
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+
+[connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="CatcoinsButton" to="." method="_on_catcoins_button_pressed"]
+[connection signal="pressed" from="HowToPlayCanvas/GotItButton" to="." method="_on_got_it_button_pressed"]
+[connection signal="pressed" from="CreditsPanel/GotItButton2" to="." method="_on_got_it_button_2_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddg78y75xf44h"]
+
+[ext_resource type="Script" path="res://scripts/collectible_spawner.gd" id="1_71ey5"]
+
+[node name="CollectibleSpawner" type="Node2D"]
+script = ExtResource("1_71ey5")

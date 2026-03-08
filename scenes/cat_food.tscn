@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://duh62xek4xkvm"]
+
+[ext_resource type="Script" path="res://scripts/cat_food.gd" id="1_xeew0"]
+[ext_resource type="Script" path="res://scripts/sniff_range.gd" id="2_31j4c"]
+[ext_resource type="Texture2D" uid="uid://i6jxshk3diw8" path="res://assets/catfood.png" id="2_mjn72"]
+[ext_resource type="AudioStream" uid="uid://b3bhp7w1cmb3c" path="res://assets/audio/place_bowl.wav" id="4_k2qck"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_v8ygd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pb3ik"]
+radius = 36.0555
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xrbaj"]
+radius = 300.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7k48g"]
+
+[node name="CatFood" type="StaticBody2D"]
+collision_layer = 4
+script = ExtResource("1_xeew0")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+modulate = Color(0.295356, 0.177616, 0.0752319, 1)
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = SubResource("CanvasTexture_v8ygd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mjn72")
+
+[node name="EatRange" type="Area2D" parent="."]
+modulate = Color(1, 0.422522, 0.995663, 1)
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EatRange"]
+shape = SubResource("CircleShape2D_pb3ik")
+
+[node name="SniffRange" type="Area2D" parent="." groups=["Detection"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("2_31j4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SniffRange"]
+shape = SubResource("CircleShape2D_xrbaj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_7k48g")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_k2qck")
+bus = &"SFX"
+
+[connection signal="area_entered" from="EatRange" to="." method="_on_eat_range_area_entered"]
+[connection signal="body_entered" from="EatRange" to="." method="_on_eat_range_body_entered"]
+[connection signal="body_exited" from="EatRange" to="." method="_on_eat_range_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

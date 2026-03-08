@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://coacuk0gqa3in"]
+
+[ext_resource type="Script" path="res://scripts/yarn_ball.gd" id="1_k5e0q"]
+[ext_resource type="Texture2D" uid="uid://ip0ynjy56qso" path="res://assets/yarnball.png" id="2_75hdm"]
+[ext_resource type="AudioStream" uid="uid://6dicp1bsvoc5" path="res://assets/audio/thow_ball.wav" id="3_b6vpn"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_5n60v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xe3m3"]
+radius = 150.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6plf"]
+atlas = ExtResource("2_75hdm")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6uq4"]
+atlas = ExtResource("2_75hdm")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3mis0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6plf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6uq4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="YarnBall" type="Area2D" groups=["Detection"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_k5e0q")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 0.525957, 0.990204, 1)
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = SubResource("CanvasTexture_5n60v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xe3m3")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3mis0")
+frame_progress = 0.684011
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_b6vpn")
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
